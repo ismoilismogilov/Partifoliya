@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batafsil Blog</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f0f8ff; font-family: Arial, sans-serif; }
+    .single-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 25px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    .single-container img { width: 100%; border-radius: 10px; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <a href="index.html" class="btn btn-outline-danger mt-3">← Orqaga</a>
+  </div>
+
+  <div class="single-container">
+    <h1 id="title">Loading...</h1>
+    <img id="image" src="" alt="">
+    <p id="description"></p>
+  </div>
+
+  <script>
+    const blogs = {
+      "online-blog": {
+        title: "Online Blog",
+        image: "./black.jpg",
+        desc: "Bu blogda online ishlarni yuritib borish, foydalanuvchilar bilan ishlash va daromad olish haqida batafsil ma’lumot."
+      },
+      "natija-blog": {
+        title: "Natija Blog",
+        image: "./fol.jpg",
+        desc: "Har bir blog loyihamda olingan natijalar, dizayn va texnologiyalar haqida batafsil."
+      },
+      "work-blog": {
+        title: "Work Blog",
+        image: "./boll.jpg",
+        desc: "Ish jarayonida yaratilgan bloglar, ularning imkoniyatlari va mukammal ishlash xususiyatlari."
+      },
+      "kwork-blog": {
+        title: "Kwork Blog",
+        image: "./kwork.jpg",
+        desc: "Kwork platformasida yaratilgan blog loyiham haqida."
+      },
+      "english-blog": {
+        title: "English Blog",
+        image: "./engi.jpg",
+        desc: "Ingliz tilini o‘rganishga bag‘ishlangan blog — mijozlar bilan aloqa qilish tajribalari."
+      },
+      "future-blog": {
+        title: "Future Blog",
+        image: "./fut.jpg",
+        desc: "Kelajakdagi katta sayt loyihasi haqida rejalarim va tuzilgan g‘oyalar."
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    const blog = blogs[id];
+
+    if (blog) {
+      document.getElementById("title").textContent = blog.title;
+      document.getElementById("image").src = blog.image;
+      document.getElementById("description").textContent = blog.desc;
+    } else {
+      document.getElementById("title").textContent = "Blog topilmadi";
+      document.getElementById("description").textContent = "Kechirasiz, siz so‘ragan blog mavjud emas.";
+    }
+  </script>
+
+</body>
+</html>
